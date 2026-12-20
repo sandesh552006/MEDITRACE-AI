@@ -1,0 +1,71 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-canvas: #F8FAFC;
+  --bg-card: #FFFFFF;
+  --bg-muted: #F1F5F9;
+  --border-color: #E2E8F0;
+  --text-primary: #1E293B;
+  --text-secondary: #64748B;
+}
+
+.dark {
+  --bg-canvas: #0B1929;
+  --bg-card: #102A43;
+  --bg-muted: #163654;
+  --border-color: #244768;
+  --text-primary: #F1F5F9;
+  --text-secondary: #94A3B8;
+}
+
+html,
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.28);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(15, 118, 110, 0.5);
+}
+
+@layer components {
+  .card-surface {
+    @apply bg-surface-card border border-surface-border rounded-card shadow-soft;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-control bg-brand-teal px-4 py-2 text-sm font-medium text-white transition hover:bg-brand-teal-hover focus:outline-none focus:ring-2 focus:ring-brand-teal/40 disabled:opacity-50 disabled:pointer-events-none;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-control border border-surface-border bg-surface-card px-4 py-2 text-sm font-medium text-ink-primary transition hover:bg-surface-muted focus:outline-none focus:ring-2 focus:ring-brand-teal/30 disabled:opacity-50 disabled:pointer-events-none;
+  }
+
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-2 rounded-control bg-status-error px-4 py-2 text-sm font-medium text-white transition hover:bg-red-600 focus:outline-none focus:ring-2 focus:ring-red-400 disabled:opacity-50;
+  }
+
+  .input-field {
+    @apply w-full rounded-control border border-surface-border bg-surface-card px-3 py-2 text-sm text-ink-primary placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:border-brand-teal focus:outline-none focus:ring-2 focus:ring-brand-teal/20;
+  }
+}

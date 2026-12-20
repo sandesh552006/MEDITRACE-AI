@@ -6,6 +6,8 @@ from functools import lru_cache
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 BACKEND_ROOT = Path(__file__).resolve().parent.parent
+IS_VERCEL = bool(os.getenv("VERCEL") or os.getenv("VERCEL_ENV"))
+DEFAULT_DATA_DIR = Path("/tmp/meditrace") if IS_VERCEL else (BACKEND_ROOT / "data")
 
 
 class Settings(BaseSettings):
@@ -15,12 +17,12 @@ class Settings(BaseSettings):
         extra="ignore",
     )
 
-    database_url: str = f"sqlite:///{(BACKEND_ROOT / 'data' / 'meditrace.db').as_posix()}"
+    database_url: str = f"sqlite:///{(DEFAULT_DATA_DIR / 'meditrace.db').as_posix()}"
     gemini_api_key: str = ""
     gemini_model: str = "gemini-2.5-flash"
     embedding_provider: str = "auto"
-    chroma_persist_dir: str = str(BACKEND_ROOT / "data" / "chroma")
-    upload_dir: str = str(BACKEND_ROOT / "data" / "uploads")
+    chroma_persist_dir: str = str(DEFAULT_DATA_DIR / "chroma")
+    upload_dir: str = str(DEFAULT_DATA_DIR / "uploads")
     max_upload_size_mb: int = 25
     cors_origins: str = "http://localhost:3000,http://127.0.0.1:3000"
     app_version: str = "1.0.0-hackathon"

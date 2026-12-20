@@ -67,7 +67,8 @@ MediTrace AI/
 ```powershell
 cd backend
 Copy-Item .env.example .env   # Optional: add GEMINI_API_KEY
-pip install -r requirements.txt
+pip install -r requirements-full.txt   # Local/Render full deps (ChromaDB, PyMuPDF, OCR, pytest)
+# Note: requirements.txt is slimmed for Vercel serverless deployment (< 500 MB)
 uvicorn app.main:app --reload --port 8000
 ```
 

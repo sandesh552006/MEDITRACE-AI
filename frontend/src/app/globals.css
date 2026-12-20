@@ -3,6 +3,8 @@
 @tailwind utilities;
 
 :root {
+  --font-inter: "Inter", system-ui, -apple-system, sans-serif;
+  --font-plus-jakarta: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
   --bg-canvas: #F8FAFC;
   --bg-card: #FFFFFF;
   --bg-muted: #F1F5F9;
